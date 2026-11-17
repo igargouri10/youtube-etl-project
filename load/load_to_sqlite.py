@@ -13,4 +13,5 @@ df.to_sql("youtube_videos", conn, if_exists="replace", index=False)
 # Close the connection
 conn.close()
 
-print("✅ Data loaded into SQLite database: data/youtube_etl.db")
+print("OK: Data loaded into SQLite database: data/youtube_etl.db")
+

@@ -54,4 +54,5 @@ if __name__ == "__main__":
     
     Path("data/raw").mkdir(parents=True, exist_ok=True)
     df.to_csv("data/raw/youtube_videos.csv", index=False)
-    print("✅ Data saved to data/raw/youtube_videos.csv")
+    print("OK: Data saved to data/raw/youtube_videos.csv")
+
