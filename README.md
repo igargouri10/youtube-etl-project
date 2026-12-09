@@ -26,7 +26,14 @@ pip install -r requirements.txt
 ```
 
 2. Set `YOUTUBE_API_KEY` in your shell using a newly issued, restricted key. `.env.example` lists the variable name; this project does not automatically load `.env` files. Never commit credentials.
-3. From the repository root, run each stage:
+3. Run the whole pipeline, or try it offline with synthetic data and no API key:
+
+```bash
+python main_etl_pipeline.py          # needs YOUTUBE_API_KEY in the environment
+python main_etl_pipeline.py --demo   # synthetic records, no credentials
+```
+
+   Or run each stage from the repository root:
 
 ```bash
 python extract/fetch_youtube_data.py
@@ -37,7 +44,11 @@ streamlit run dashboard/youtube_dashboard.py
 
 ## Scope and limitations
 
-This is an educational prototype. Extraction currently retrieves up to 10 upload entries (video ID, title and publication time) plus channel metadata. It does not implement pagination or per-video likes/views collection. The loader replaces its table rather than performing incremental upserts. The provided batch script can be configured in Windows Task Scheduler; scheduling is not established by the repository alone. The entry-point imports are not a validated end-to-end runner; use the explicit stages above.
+This is an educational prototype. Extraction currently retrieves up to 10 upload entries (video ID, title and publication time) plus channel metadata. It does not implement pagination or per-video likes/views collection. The loader replaces its table rather than performing incremental upserts. The provided batch script can be configured in Windows Task Scheduler; scheduling is not established by the repository alone. `main_etl_pipeline.py` runs the three stages in order and is covered by a `--demo` test in CI.
+
+## Credentials
+
+The API key is read only from the `YOUTUBE_API_KEY` environment variable (`extract/fetch_youtube_data.py`); no key is stored in the source at HEAD. PowerShell: `$env:YOUTUBE_API_KEY="..."`; bash: `export YOUTUBE_API_KEY=...`.
 
 ## Credential remediation
 

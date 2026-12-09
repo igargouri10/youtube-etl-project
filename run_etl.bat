@@ -1,4 +1,4 @@
 @echo off
-cd /d "C:\Users\igarg\OneDrive\Desktop\projects\youtube-etl-project"
-call .\.venv\Scripts\activate.bat
-python main_etl_pipeline.py
+cd /d "%~dp0"
+if exist ".venv\Scripts\activate.bat" call ".venv\Scripts\activate.bat"
+python main_etl_pipeline.py %*
