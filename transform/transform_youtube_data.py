@@ -18,4 +18,5 @@ df = df.sort_values(by="published_at", ascending=False)
 # Save transformed data
 df.to_csv("data/youtube_videos_cleaned.csv", index=False)
 
-print("✅ Transformed data saved to data/youtube_videos_cleaned.csv")
+print("OK: Transformed data saved to data/youtube_videos_cleaned.csv")
+

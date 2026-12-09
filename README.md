@@ -42,3 +42,9 @@ This is an educational prototype. Extraction currently retrieves up to 10 upload
 ## Credential remediation
 
 The previously hard-coded Google API key must be revoked or rotated in its owning Google Cloud project. Removing it from the latest source does not revoke it, and older Git commits can still contain it. Restrict any replacement to the YouTube Data API and the appropriate application context. Do not paste replacement credentials into issues, commits or chat.
+
+## Local recording workflow (October 2026)
+
+A recording workflow has been prepared in the parent workspace's `DEMO_GUIDE.md`.
+These are bounded demonstrations, not a claim that every experimental workflow has been reproduced.
+Keep AI-assisted implementation attribution and the documented limitations in public descriptions.
